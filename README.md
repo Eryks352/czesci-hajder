@@ -2,13 +2,13 @@
 
 Projekt strony sklepu z używanymi częściami samochodowymi dla firmy **Części Hajder** (Wólka Sokołowska).
 
-> Oferty, ceny i zdjęcia części są przykładowe. Formularze (zamówienie, zapytanie, wycena) niczego nie wysyłają.
+> **Wersja demonstracyjna.** Oferty, ceny i zdjęcia części są przykładowe. Formularze (zamówienie, zapytanie, wycena) niczego nie wysyłają – zamówienie jest tylko symulacją (przycisk „Symuluj zamówienie”, dane testowe jednym kliknięciem). Wyniki wyszukiwarki VIN to sugestie z katalogu demo, zgodność trzeba potwierdzić po numerze OE.
 
 ## Funkcje
 
 - sklep z filtrami (kategoria, marka, model, stan, cena) i wyszukiwaniem po nazwie / numerze OE
 - wyszukiwarka części po numerze **VIN** (producent, rok modelowy, model w grupie VW)
-- koszyk i formularz zamówienia (dostawa, płatność, faktura VAT)
+- koszyk i symulacja zamówienia (dostawa, płatność, faktura VAT) bez wysyłania danych
 - podstrony: kasacja pojazdów, kontakt
 
 ## Struktura
