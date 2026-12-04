@@ -139,7 +139,7 @@ function finderBox(activeTab, vin) {
                placeholder="WVWZZZ1KZ8W000000" value="${escapeHtml(vin)}">
         <div class="vin-count" id="vinCountHome">${vinCounter(vin)}</div>
       </div>
-      <button class="btn btn--red" type="submit">Pokaż pasujące części</button>
+      <button class="btn btn--red" type="submit">Pokaż sugerowane części</button>
       <div class="hint">
         Przykład:
         <button type="button" data-example-vin="WVWZZZ1KZ8W123456">VW Golf V 2008</button> ·
@@ -433,7 +433,7 @@ function shopView(state, results) {
             ${results.length > 0 ? partGrid(results, state.cart) : `
               <div class="empty">
                 <h3>Brak części dla tych filtrów</h3>
-                <p class="muted">Nie wszystko jest jeszcze w sklepie. Wyślij zapytanie z numerem VIN, a sprawdzimy magazyn i auta na placu.</p>
+                <p class="muted">Katalog w wersji demonstracyjnej zawiera tylko przykładowe oferty. Możesz sprawdzić VIN albo zmienić filtry.</p>
                 <button class="btn btn--red" data-go="vin">Zapytaj o część</button>
               </div>`}
           </div>
@@ -470,8 +470,8 @@ function vinResult(decoded, state) {
     : `<span class="status status--warn">Brak lub niezgodna</span> <span class="muted">– typowe w autach europejskich</span>`;
 
   const matchLabel = {
-    model: "Dopasowanie po kodzie modelu",
-    make: "Dopasowanie po marce i roczniku – sprawdź numer OE",
+    model: "Sugestia na podstawie kodu modelu z VIN",
+    make: "Sugestia na podstawie marki i rocznika",
     none: "Wyniki",
   }[match.level];
 
@@ -495,7 +495,7 @@ function vinResult(decoded, state) {
       <div class="panel stack">
         <span class="eyebrow">Nie ma tego, czego szukasz?</span>
         <h3>Zapytaj o część z tym VIN</h3>
-        <p class="panel__text">Sprawdzimy magazyn i auta czekające na demontaż. Odpowiadamy zwykle w ciągu godziny w dni robocze.</p>
+        <p class="panel__text">W wersji demonstracyjnej formularz niczego nie wysyła – nikt nie otrzyma zapytania.</p>
         <form class="stack" id="askForm">
           <div class="field">
             <label for="askPart">Jakiej części szukasz?</label>
@@ -505,24 +505,28 @@ function vinResult(decoded, state) {
             <div class="field"><label for="askName">Imię</label><input class="input" id="askName" required></div>
             <div class="field"><label for="askPhone">Telefon</label><input class="input" id="askPhone" required inputmode="tel" placeholder="600 000 000"></div>
           </div>
-          <button class="btn btn--red" type="submit">Wyślij zapytanie</button>
-          <div id="askResult"></div>
+          <button class="btn btn--red" type="submit">Symuluj zapytanie</button>
+          <div id="askResult" aria-live="polite"></div>
         </form>
       </div>
     </div>
 
-    <!-- Pasujące części -->
+    <!-- Sugerowane części z katalogu demo -->
     <div class="vin-results">
       <div class="sec-head">
         <div>
           <span class="eyebrow">${matchLabel}</span>
-          <h2>${match.list.length > 0 ? `Pasujące części: ${match.list.length}` : "Brak części na stanie"}</h2>
+          <h2>${match.list.length > 0 ? `Sugerowane części z katalogu demo: ${match.list.length}` : "Brak części w katalogu demo"}</h2>
         </div>
       </div>
+      ${match.list.length > 0 ? `
+        <div class="notice notice--demo vin-note">
+          To nie jest potwierdzone dopasowanie do Twojego auta. Zgodność części trzeba potwierdzić po numerze OE.
+        </div>` : ""}
       ${match.list.length > 0 ? partGrid(match.list, state.cart) : `
         <div class="empty">
           <p class="muted">Na razie nie mamy w sklepie części do ${decoded.make || "tego auta"}.
-          Wyślij zapytanie powyżej – codziennie przyjmujemy nowe auta do demontażu.</p>
+          Katalog w wersji demonstracyjnej zawiera tylko przykładowe oferty.</p>
         </div>`}
     </div>`;
 }
@@ -563,7 +567,8 @@ function vinView(state) {
         <span class="eyebrow">Wyszukiwarka VIN</span>
         <h1>Znajdź części do swojego auta</h1>
         <p>Wpisz numer VIN z pola E dowodu rejestracyjnego lub z tabliczki pod przednią szybą.
-           Odczytamy producenta, rok modelowy i model, a potem pokażemy pasujące części.</p>
+           Odczytamy producenta, rok modelowy i model, a potem pokażemy sugerowane części z katalogu demo.
+           Zgodność części trzeba potwierdzić po numerze OE.</p>
 
         <form class="vin-form" id="vinForm">
           <input class="input vin-input" id="vinMain" maxlength="20" autocomplete="off" spellcheck="false"
@@ -635,8 +640,9 @@ function scrapView() {
               <div class="field"><label for="scrapCity">Miejscowość odbioru</label><input class="input" id="scrapCity" required placeholder="np. Rzeszów"></div>
               <div class="field"><label for="scrapPhone">Telefon</label><input class="input" id="scrapPhone" required inputmode="tel"></div>
             </div>
-            <button class="btn btn--red" type="submit">Poproś o wycenę</button>
-            <div id="scrapResult"></div>
+            <p class="panel__text">W wersji demonstracyjnej formularz niczego nie wysyła – nikt nie otrzyma prośby o wycenę.</p>
+            <button class="btn btn--red" type="submit">Symuluj prośbę o wycenę</button>
+            <div id="scrapResult" aria-live="polite"></div>
           </form>
         </div>
 
@@ -715,16 +721,16 @@ function contactView() {
 
 function checkoutView(state) {
   // Po złożeniu zamówienia
-  if (state.orderNumber) {
+  if (state.simulationDone) {
     return `
       <section class="section">
         <div class="wrap" style="max-width: 720px">
           <div class="panel stack">
-            <span class="eyebrow">Zamówienie ${state.orderNumber}</span>
-            <h2>Dziękujemy za zamówienie</h2>
+            <span class="eyebrow">Wersja demonstracyjna</span>
+            <h2>Symulacja zakończona</h2>
             <div class="notice notice--demo">
-              To jest projekt strony, więc zamówienie nie zostało nigdzie wysłane. W gotowym sklepie trafi
-              do panelu zamówień, a klient dostanie e-mail z potwierdzeniem.
+              <b>Symulacja zakończona. Nie złożono zamówienia ani nie pobrano płatności.</b>
+              Wpisane dane nie zostały nigdzie wysłane.
             </div>
             <button class="btn btn--red" style="align-self: flex-start" data-go="shop">Wróć do sklepu</button>
           </div>
@@ -764,7 +770,10 @@ function checkoutView(state) {
         </div>
 
         <div class="notice notice--demo" style="margin-bottom: 24px">
-          <b>Demo:</b> dane, ceny i zdjęcia są przykładowe. Po kliknięciu „Zamawiam i płacę” zamówienie nie zostaje nigdzie wysłane. Nie wpisuj prawdziwych danych.
+          <b>Demo:</b> dane, ceny i zdjęcia są przykładowe. Po kliknięciu „Symuluj zamówienie” nic nie zostaje wysłane i nie jest pobierana płatność. Nie wpisuj prawdziwych danych.
+          <div style="margin-top: 10px">
+            <button class="btn btn--line" type="button" data-test-data>Użyj danych testowych</button>
+          </div>
         </div>
 
         <form class="two-col" id="checkoutForm">
@@ -816,7 +825,7 @@ function checkoutView(state) {
               </div>
             </div>
 
-            <button class="btn btn--red" type="submit">Zamawiam i płacę</button>
+            <button class="btn btn--red" type="submit">Symuluj zamówienie</button>
             <p class="panel__text">Każda część ma 14 dni gwarancji rozruchowej. Przed wysyłką sprawdzimy dopasowanie po VIN.</p>
           </div>
         </form>

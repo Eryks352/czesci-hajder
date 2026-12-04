@@ -156,6 +156,20 @@ ul.clean {
 
 /* ---------- 3. Górny pasek i nagłówek ---------- */
 
+/* Pasek „Wersja demonstracyjna” nad całą stroną */
+.demo-bar {
+  background: #fff4c2;
+  color: #3a2f00;
+  border-bottom: 1px solid #e6d27a;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.demo-bar .wrap {
+  padding-block: 8px;
+  overflow-wrap: anywhere;
+}
+
 .topbar {
   background: var(--black);
   color: #cfcfcf;
@@ -1324,6 +1338,10 @@ ul.clean {
 
 .vin-results {
   margin-top: 44px;
+}
+
+.vin-note {
+  margin-bottom: 20px;
 }
 
 /* Legenda „Budowa numeru VIN” */

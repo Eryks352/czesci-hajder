@@ -36,7 +36,7 @@ const state = {
   finderTab: "vin",          // zakładka wyszukiwarki na stronie głównej
   vin: "",                   // ostatnio sprawdzany numer VIN
   cart: [],                  // kody części w koszyku
-  orderNumber: null,         // numer złożonego zamówienia
+  simulationDone: false,     // czy zakończono symulację zamówienia (demo – nic nie jest wysyłane)
   filters: defaultFilters(),
 };
 
@@ -203,6 +203,23 @@ function copyToClipboard(button, text) {
 }
 
 
+/** Fikcyjne dane do symulacji zamówienia — żeby nie trzeba było wpisywać prawdziwych. */
+const TEST_ORDER_DATA = {
+  orderName: "Jan Testowy",
+  orderPhone: "000 000 000",
+  orderEmail: "test@example.com",
+  orderAddress: "ul. Przykładowa 1, 00-000 Testowo",
+};
+
+function fillTestData() {
+  Object.entries(TEST_ORDER_DATA).forEach(([id, value]) => {
+    const field = document.getElementById(id);
+    if (field) field.value = value;
+  });
+  showToast("Wpisano fikcyjne dane testowe.");
+}
+
+
 /* ---------- 5. Obsługa zdarzeń ---------- */
 
 /* 5a. Kliknięcia — jedna obsługa dla całej strony (delegacja zdarzeń) */
@@ -286,7 +303,7 @@ document.addEventListener("click", (event) => {
 
   // Przejście do zamówienia
   if ("checkout" in data) {
-    state.orderNumber = null;
+    state.simulationDone = false;
     goTo("checkout");
     return;
   }
@@ -310,6 +327,12 @@ document.addEventListener("click", (event) => {
       case "query":    filters.query = ""; break;
     }
     render();
+    return;
+  }
+
+  // Wypełnienie formularza zamówienia fikcyjnymi danymi (demo)
+  if ("testData" in data) {
+    fillTestData();
     return;
   }
 
@@ -411,8 +434,8 @@ document.addEventListener("input", (event) => {
 
 
 /* 5d. Formularze
-   W projekcie formularze niczego nie wysyłają — pokazują tylko potwierdzenie.
-   W gotowej stronie w tym miejscu będzie wysyłka do serwera. */
+   Wersja demonstracyjna: formularze niczego nie wysyłają (brak fetch / serwera).
+   Po akcji pokazujemy jasną informację, że nic nie zostało wysłane. */
 document.addEventListener("submit", (event) => {
   event.preventDefault();
   const form = event.target;
@@ -445,9 +468,9 @@ document.addEventListener("submit", (event) => {
     // Zapytanie o część
     case "askForm":
       $("#askResult").innerHTML = `
-        <div class="notice">
-          Zapytanie przyjęte. W gotowej stronie trafi do skrzynki sklepu razem z numerem VIN
-          <span class="mono">${escapeHtml(state.vin)}</span>.
+        <div class="notice notice--demo">
+          <b>Symulacja zakończona. Zapytanie nie zostało wysłane</b> – to wersja demonstracyjna.
+          Aby zapytać o część, zadzwoń: <span class="mono">666 285 795</span>.
         </div>`;
       form.reset();
       break;
@@ -455,14 +478,16 @@ document.addEventListener("submit", (event) => {
     // Wycena kasacji
     case "scrapForm":
       $("#scrapResult").innerHTML = `
-        <div class="notice">
-          Prośba o wycenę przyjęta. W gotowej stronie trafi do działu kasacji, który oddzwoni z ceną.
+        <div class="notice notice--demo">
+          <b>Symulacja zakończona. Prośba o wycenę nie została wysłana</b> – to wersja demonstracyjna.
+          Aby wycenić auto, zadzwoń: <span class="mono">797 807 809</span>.
         </div>`;
+      form.reset();
       break;
 
     // Zamówienie
     case "checkoutForm":
-      state.orderNumber = `HJ/${new Date().getFullYear()}/${1000 + Math.floor(Math.random() * 9000)}`;
+      state.simulationDone = true;
       state.cart = [];
       render();
       window.scrollTo({ top: 0 });
