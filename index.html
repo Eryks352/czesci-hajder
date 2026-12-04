@@ -11,7 +11,7 @@
     js/templates.js     – szablony HTML poszczególnych widoków
     js/app.js           – stan aplikacji, renderowanie i obsługa zdarzeń
 
-  Uwaga: oferty i zdjęcia są przykładowe (zdjęcia: Unsplash).
+  Uwaga: oferty są przykładowe. Zdjęcia części: tylko zatwierdzone zdjęcia egzemplarzy.
   ============================================================
 -->
 <html lang="pl">
@@ -32,6 +32,8 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+
+  <a class="skip-link" href="#app" data-skip>Przejdź do treści</a>
 
   <!-- ========== PASEK WERSJI DEMONSTRACYJNEJ (widoczny na każdej podstronie) ========== -->
   <div class="demo-bar" role="note">
@@ -65,7 +67,7 @@
   <!-- ========== NAGŁÓWEK: LOGO, MENU, KOSZYK ========== -->
   <header class="site-header">
     <div class="wrap">
-      <button class="logo" data-go="home" aria-label="Części Hajder – strona główna">
+      <a class="logo" href="#/" aria-label="Części Hajder – strona główna">
         <span class="logo__word">Części<b>Hajder</b><small>.pl</small></span>
         <svg class="logo__car" viewBox="0 0 48 26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true">
           <path d="M3 18v-5l6-2 6-6h14l8 6 7 2v5"/>
@@ -73,16 +75,16 @@
           <circle cx="36" cy="19" r="3.5"/>
           <path d="M15.5 19h17"/>
         </svg>
-      </button>
+      </a>
 
       <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav">Menu</button>
 
       <nav class="main-nav" id="mainNav" aria-label="Menu główne">
-        <button data-go="home">Start</button>
-        <button data-go="shop">Sklep</button>
-        <button data-go="vin">Szukaj po VIN</button>
-        <button data-go="kasacja">Kasacja</button>
-        <button data-go="kontakt">Kontakt</button>
+        <a href="#/" data-nav="home">Start</a>
+        <a href="#/sklep" data-nav="shop">Katalog części</a>
+        <a href="#/vin" data-nav="vin">VIN</a>
+        <a href="#/kasacja" data-nav="kasacja">Kasacja</a>
+        <a href="#/kontakt" data-nav="kontakt">Kontakt</a>
       </nav>
 
       <button class="cart-btn" id="cartBtn" aria-label="Koszyk">
@@ -94,7 +96,7 @@
   </header>
 
   <!-- ========== TREŚĆ: tu app.js wstawia aktualny widok ========== -->
-  <main id="app"></main>
+  <main id="app" tabindex="-1"></main>
 
   <!-- ========== STOPKA ========== -->
   <footer class="site-footer">
@@ -104,27 +106,27 @@
           <span class="logo__word">Części<b>Hajder</b><small>.pl</small></span>
         </div>
         <p class="site-footer__about">
-          Używane części z własnej stacji demontażu pojazdów. Każda część jest sprawdzona,
-          opisana i objęta 14-dniową gwarancją rozruchową.
+          Używane części ze stacji demontażu pojazdów w Wólce Sokołowskiej.
+          Na części obowiązuje 14-dniowa gwarancja rozruchowa.
         </p>
       </div>
 
       <div>
         <h4>Sklep</h4>
         <ul>
-          <li><button data-go="shop">Wszystkie części</button></li>
-          <li><button data-go="vin">Wyszukiwarka VIN</button></li>
-          <li><button data-cat="Silnik">Silniki i osprzęt</button></li>
-          <li><button data-cat="Skrzynia biegów">Skrzynie biegów</button></li>
-          <li><button data-cat="Oświetlenie">Oświetlenie</button></li>
+          <li><a href="#/sklep">Wszystkie części</a></li>
+          <li><a href="#/vin">Wyszukiwarka VIN</a></li>
+          <li><a href="#/sklep?kat=Silnik">Silniki i osprzęt</a></li>
+          <li><a href="#/sklep?kat=Skrzynia+bieg%C3%B3w">Skrzynie biegów</a></li>
+          <li><a href="#/sklep?kat=O%C5%9Bwietlenie">Oświetlenie</a></li>
         </ul>
       </div>
 
       <div>
         <h4>Firma</h4>
         <ul>
-          <li><button data-go="kasacja">Kasacja pojazdów</button></li>
-          <li><button data-go="kontakt">Kontakt i dojazd</button></li>
+          <li><a href="#/kasacja">Kasacja pojazdów</a></li>
+          <li><a href="#/kontakt">Kontakt i dojazd</a></li>
         </ul>
       </div>
 
@@ -134,7 +136,7 @@
           <li>Wólka Sokołowska 237<br>36-050 Sokołów Małopolski</li>
           <li>Części: <span class="mono">666 285 795</span></li>
           <li>Kasacja: <span class="mono">797 807 809</span></li>
-          <li>Biuro: <span class="mono">697 020 093</span></li>
+          <li>Telefon ogólny: <span class="mono">697 020 093</span></li>
           <li>hajder@wp.pl</li>
         </ul>
       </div>
@@ -142,8 +144,8 @@
 
     <div class="site-footer__legal">
       <div class="wrap">
-        <span>© 2026 Części Hajder Sp. z o.o.</span>
-        <span>Projekt strony · oferty i zdjęcia części są przykładowe (zdjęcia: Unsplash)</span>
+        <span>© 2026 Kasacja Hajder</span>
+        <span>Wersja demonstracyjna · oferty, stan i ceny są przykładowe</span>
       </div>
     </div>
   </footer>
